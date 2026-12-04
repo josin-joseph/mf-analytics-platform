@@ -23,6 +23,7 @@ DEFAULT_SCHEMES = {
 
 
 def fetch_scheme(session: requests.Session, label: str, scheme_code: str) -> dict[str, object]:
+    """Fetch and save one mfapi.in scheme NAV history and metadata."""
     url = f"https://api.mfapi.in/mf/{scheme_code}"
     response = session.get(url, timeout=30)
     response.raise_for_status()
@@ -69,6 +70,7 @@ def fetch_scheme(session: requests.Session, label: str, scheme_code: str) -> dic
 
 
 def main() -> None:
+    """Fetch the requested scheme series and write a fetch summary."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codes", nargs="*", help="Optional AMFI scheme codes; defaults to the six Day 1 schemes")
     args = parser.parse_args()

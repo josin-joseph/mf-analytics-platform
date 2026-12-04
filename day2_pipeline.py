@@ -56,6 +56,7 @@ NUMERIC_COLUMNS = {
 
 
 def _date_strings(series: pd.Series, month_only: bool = False) -> pd.Series:
+    """Parse source dates and return normalized ISO date strings."""
     dates = pd.to_datetime(series, errors="coerce")
     if month_only:
         dates = dates.dt.to_period("M").dt.to_timestamp()
@@ -63,6 +64,7 @@ def _date_strings(series: pd.Series, month_only: bool = False) -> pd.Series:
 
 
 def clean_sources() -> tuple[dict[str, pd.DataFrame], list[str]]:
+    """Read, standardize and validate the ten raw data sources."""
     PROCESSED.mkdir(parents=True, exist_ok=True)
     cleaned: dict[str, pd.DataFrame] = {}
     notes: list[str] = []
@@ -198,6 +200,7 @@ def clean_sources() -> tuple[dict[str, pd.DataFrame], list[str]]:
 
 
 def make_date_dimension(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Build a calendar dimension covering every fact date."""
     date_columns = {
         "nav_history": "date", "aum_by_fund_house": "date", "monthly_sip_inflows": "month",
         "category_inflows": "month", "industry_folio_count": "month",
@@ -222,6 +225,7 @@ def make_date_dimension(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
 
 
 def build_load_frames(frames: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Prepare normalized dimension and fact frames for SQLite loading."""
     fund = frames["fund_master"]
     perf = frames["scheme_performance"]
     aum = frames["aum_by_fund_house"]
@@ -357,6 +361,7 @@ TABLE_SOURCES = {
 
 
 def write_data_dictionary(load_frames: dict[str, pd.DataFrame]) -> None:
+    """Write table columns, types, definitions and source references."""
     path = ROOT / "data_dictionary.md"
     lines = [
         "# Data dictionary", "",
@@ -391,12 +396,14 @@ def write_data_dictionary(load_frames: dict[str, pd.DataFrame]) -> None:
 
 
 def load_database(load_frames: dict[str, pd.DataFrame]) -> dict[str, int]:
+    """Recreate the SQLite database, load tables and verify row counts."""
     if DB_PATH.exists():
         DB_PATH.unlink()
     engine = create_engine(f"sqlite:///{DB_PATH.as_posix()}")
 
     @event.listens_for(engine, "connect")
     def enable_foreign_keys(dbapi_connection, _connection_record):
+        """Enable SQLite foreign-key enforcement for this connection."""
         dbapi_connection.execute("PRAGMA foreign_keys=ON")
 
     statements = [statement.strip() for statement in SCHEMA_PATH.read_text(encoding="utf-8").split(";") if statement.strip()]
@@ -428,6 +435,7 @@ def load_database(load_frames: dict[str, pd.DataFrame]) -> dict[str, int]:
 
 
 def main() -> None:
+    """Run data cleaning, schema loading and the Day 2 summary."""
     frames, notes = clean_sources()
     load_frames = build_load_frames(frames)
     counts = load_database(load_frames)

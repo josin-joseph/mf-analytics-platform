@@ -1,0 +1,10 @@
+rank,scheme_name,fund_house,risk_category,category,sub_category,sharpe_ratio,expense_ratio_pct,risk_appetite
+1,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Low,Debt,Liquid,0.4957233929533124,0.74,Low
+2,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Low,Debt,Liquid,-0.08874729621557331,0.6,Low
+3,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Low,Debt,Gilt,-0.22657538662791596,0.77,Low
+1,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Moderate,Equity,Large Cap,1.4482911703262595,1.46,Moderate
+2,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Moderate,Equity,Large Cap,1.2082665673727175,1.54,Moderate
+3,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Moderate,Equity,Large Cap,1.0816591793457044,1.51,Moderate
+1,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Moderately High,Equity,Flexi Cap,1.3067439695428407,1.45,High
+2,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,High,Equity,ELSS,1.2349300257743296,1.6,High
+3,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,High,Equity,Mid Cap,1.1801011976606495,1.36,High

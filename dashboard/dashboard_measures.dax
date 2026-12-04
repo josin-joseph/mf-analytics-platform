@@ -1,0 +1,39 @@
+// Starter measures for use after importing the tables and creating the relationships.
+
+Industry AUM (Brief, Lakh Crore) =
+MAX ( Industry_KPI_Anchors[total_industry_aum_lakh_crore] )
+
+Monthly SIP Inflow (Cr) =
+SUM ( Monthly_SIP_Inflows[sip_inflow_crore] )
+
+Industry Folios (Cr) =
+MAX ( Industry_Folio_Count[total_folios_crore] )
+
+Industry Schemes (Brief) =
+MAX ( Industry_KPI_Anchors[industry_schemes] )
+
+Sample AUM Latest (Lakh Crore) =
+VAR LatestSnapshot = MAX ( AUM_By_Fund_House[date] )
+RETURN
+    CALCULATE (
+        SUM ( AUM_By_Fund_House[aum_lakh_crore] ),
+        AUM_By_Fund_House[date] = LatestSnapshot
+    )
+
+Transaction Amount (INR) =
+SUM ( Investor_Transactions[amount_inr] )
+
+SIP Transaction Amount (INR) =
+CALCULATE (
+    [Transaction Amount (INR)],
+    Investor_Transactions[transaction_type] = "SIP"
+)
+
+Average SIP Amount (INR) =
+CALCULATE (
+    AVERAGE ( Investor_Transactions[amount_inr] ),
+    Investor_Transactions[transaction_type] = "SIP"
+)
+
+Scheme Count (Sample) =
+DISTINCTCOUNT ( Fund_Master[amfi_code] )

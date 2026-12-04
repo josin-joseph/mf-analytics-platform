@@ -31,6 +31,7 @@ def normalize_code(values: pd.Series) -> pd.Series:
 
 
 def main() -> None:
+    """Profile the ten supplied CSV files and write a quality summary."""
     frames: dict[str, pd.DataFrame] = {}
     report_lines = ["# Day 1 data quality summary", ""]
 
